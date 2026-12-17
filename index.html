@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="description" content="8 道题，测出你和 AI 搭子的关系人格。本地生成 1080×1440 分享图。">
+<title>2026 你的 AI 搭子人格</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;
+  --space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--space-24:96px;
+  --fs-12:12px;--fs-14:14px;--fs-16:16px;--fs-20:20px;--fs-24:24px;--fs-32:32px;--fs-40:40px;--fs-56:56px;
+  --radius-0:0;--radius-4:4px;--radius-8:8px;--radius-12:12px;
+  --n-0:#ffffff;--n-50:#f7f5f0;--n-100:#efece4;--n-200:#e2ddd2;
+  --n-300:#cdc6b8;--n-400:#9a9284;--n-500:#6f685c;--n-600:#4f493f;
+  --n-700:#342f28;--n-800:#1f1c18;--n-900:#12100e;
+  --accent:#1a5c4a;--accent-hover:#144a3c;--accent-soft:rgba(26,92,74,.08);
+  --border:rgba(18,16,14,.10);--border-strong:rgba(18,16,14,.16);
+  --shadow-sm:0 1px 2px rgba(18,16,14,.04),0 4px 12px rgba(18,16,14,.03);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Source Han Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  --font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;min-height:100dvh;background:var(--n-50);color:var(--n-900);
+  font-family:var(--font-sans);font-size:var(--fs-16);line-height:1.65;font-weight:400;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+button,a{font:inherit;color:inherit}
+button{appearance:none;border:0;background:none;cursor:pointer}
+img{display:block;max-width:100%}
+.serif{font-family:var(--font-serif)}
+.ico{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+.app{
+  width:100%;max-width:1160px;margin:0 auto;
+  padding:calc(var(--space-4) + var(--safe-top)) var(--space-4) calc(var(--space-12) + var(--safe-bottom));
+}
+.screen{display:none}
+.screen.on{display:block}
+
+/* topbar */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);
+  margin-bottom:var(--space-8);min-height:44px;
+}
+.topbar-brand{font-size:var(--fs-14);font-weight:600;color:var(--n-800);letter-spacing:.02em}
+.topbar-meta{
+  display:inline-flex;align-items:center;gap:var(--space-2);
+  font-size:var(--fs-12);color:var(--n-500);white-space:nowrap;
+}
+
+/* COVER */
+.cover-grid{display:grid;gap:var(--space-8)}
+.cover-eyebrow{
+  display:inline-flex;align-items:center;gap:var(--space-2);
+  font-size:var(--fs-14);font-weight:500;color:var(--accent);margin-bottom:var(--space-4);
+}
+.hook{
+  margin:0 0 var(--space-4);font-size:var(--fs-32);line-height:1.25;font-weight:600;color:var(--n-900);
+}
+.hook em{font-style:normal;color:var(--accent)}
+.sub{margin:0 0 var(--space-8);font-size:var(--fs-16);line-height:1.7;color:var(--n-500);max-width:42ch}
+.actions{display:flex;flex-direction:column;gap:var(--space-3);margin-bottom:var(--space-6)}
+.cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);
+  min-height:48px;padding:0 var(--space-6);border-radius:var(--radius-8);
+  background:var(--accent);color:#fff;font-size:var(--fs-16);font-weight:600;
+  transition:background 180ms var(--ease),transform 180ms var(--ease);
+  text-decoration:none;
+}
+.cta:hover{background:var(--accent-hover)}
+.cta:active{transform:translateY(1px)}
+.cta.ghost{
+  background:transparent;color:var(--n-700);border:1px solid var(--border-strong);
+}
+.cta.ghost:hover{background:var(--n-100)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-4)}
+.chips span{
+  font-size:var(--fs-12);font-weight:500;color:var(--n-600);
+  padding:var(--space-1) var(--space-3);border-radius:var(--radius-4);
+  background:var(--n-100);border:1px solid var(--border);
+}
+.note{margin:0;font-size:var(--fs-12);color:var(--n-500)}
+
+.preview-card{
+  background:var(--n-0);border:1px solid var(--border);border-radius:var(--radius-12);
+  box-shadow:var(--shadow-sm);overflow:hidden;
+}
+.preview-head{
+  display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);
+  padding:var(--space-4);border-bottom:1px solid var(--border);background:var(--n-50);
+}
+.preview-head-title{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--fs-14);font-weight:600;color:var(--n-800)}
+.preview-head-sub{font-size:var(--fs-12);color:var(--n-500)}
+.preview-body{padding:var(--space-6) var(--space-4)}
+.preview-label{font-size:var(--fs-12);font-weight:500;color:var(--n-500);margin-bottom:var(--space-2)}
+.preview-name{font-family:var(--font-serif);font-size:var(--fs-32);font-weight:600;line-height:1.2;color:var(--n-900);margin:0 0 var(--space-2)}
+.preview-tagline{margin:0 0 var(--space-6);font-size:var(--fs-16);color:var(--n-500)}
+.preview-tags{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.preview-tags span{
+  font-size:var(--fs-12);font-weight:500;color:var(--accent);
+  padding:var(--space-1) var(--space-3);border-radius:var(--radius-4);background:var(--accent-soft);
+}
+.preview-foot{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:var(--space-4);border-top:1px solid var(--border);font-size:var(--fs-12);color:var(--n-500);
+}
+
+/* QUIZ */
+.quiz-wrap{max-width:720px;margin:0 auto}
+.progress{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);
+  margin-bottom:var(--space-6);
+}
+.progress-track{flex:1;height:4px;background:var(--n-200);border-radius:var(--radius-4);overflow:hidden}
+.progress-bar{height:100%;width:0;background:var(--accent);border-radius:var(--radius-4);transition:width 220ms var(--ease)}
+.progress-text{font-size:var(--fs-12);font-weight:500;color:var(--n-500);font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+.qcard{
+  background:var(--n-0);border:1px solid var(--border);border-radius:var(--radius-12);
+  padding:var(--space-6);box-shadow:var(--shadow-sm);
+}
+.q-tip{
+  display:inline-flex;align-items:center;gap:var(--space-2);
+  font-size:var(--fs-12);font-weight:600;color:var(--accent);margin-bottom:var(--space-3);
+  letter-spacing:.04em;text-transform:uppercase;
+}
+.q{margin:0 0 var(--space-6);font-size:var(--fs-20);line-height:1.4;font-weight:600;color:var(--n-900)}
+.opts{display:flex;flex-direction:column;gap:var(--space-3)}
+.opt{
+  display:flex;align-items:flex-start;gap:var(--space-3);text-align:left;
+  width:100%;min-height:56px;padding:var(--space-4);border-radius:var(--radius-8);
+  border:1px solid var(--border);background:var(--n-0);color:var(--n-800);
+  font-size:var(--fs-16);line-height:1.5;font-weight:400;
+  transition:border-color 180ms var(--ease),background 180ms var(--ease);
+}
+.opt:hover{border-color:var(--border-strong);background:var(--n-50)}
+.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.opt.is-picked{border-color:var(--accent);background:var(--accent-soft)}
+.opt-mark{
+  display:grid;place-items:center;width:24px;height:24px;margin-top:2px;flex-shrink:0;
+  border-radius:var(--radius-4);border:1px solid var(--border-strong);
+  font-size:var(--fs-12);font-weight:600;color:var(--n-500);
+}
+.opt.is-picked .opt-mark{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt-text{flex:1;padding-top:2px}
+
+/* RESULT */
+.res-wrap{max-width:920px;margin:0 auto}
+.res-hero{
+  display:grid;gap:var(--space-4);margin-bottom:var(--space-8);
+  background:var(--n-0);border:1px solid var(--border);border-radius:var(--radius-12);
+  overflow:hidden;box-shadow:var(--shadow-sm);
+}
+.res-txt{padding:var(--space-6)}
+.res-kicker{font-size:var(--fs-12);font-weight:600;color:var(--accent);letter-spacing:.04em;margin-bottom:var(--space-3)}
+.res-name{margin:0 0 var(--space-2);font-family:var(--font-serif);font-size:var(--fs-40);line-height:1.2;font-weight:600;color:var(--n-900)}
+.res-tagline{margin:0 0 var(--space-4);font-size:var(--fs-16);color:var(--n-500)}
+.res-blurb{margin:0 0 var(--space-6);font-size:var(--fs-16);line-height:1.7;color:var(--n-700)}
+.res-tagline{margin-bottom:var(--space-6)}
+.res-blurb,.res-year,.res-tagline{text-wrap:pretty}
+.res-tags{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-6)}
+.res-tags span{
+  font-size:var(--fs-12);font-weight:500;color:var(--n-600);
+  padding:var(--space-1) var(--space-3);border-radius:var(--radius-4);
+  background:var(--n-100);border:1px solid var(--border);
+}
+.res-year{
+  margin:0;padding-top:var(--space-4);border-top:1px solid var(--border);
+  font-size:var(--fs-14);line-height:1.65;color:var(--n-500);
+}
+.res-side{
+  padding:var(--space-6);background:var(--n-50);border-top:1px solid var(--border);
+}
+.res-side-title{font-size:var(--fs-12);font-weight:600;color:var(--n-500);margin-bottom:var(--space-4)}
+.rank-list{display:flex;flex-direction:column;gap:var(--space-3);margin:0;padding:0;list-style:none}
+.rank-item{display:grid;grid-template-columns:auto 1fr auto;gap:var(--space-3);align-items:center}
+.rank-name{font-size:var(--fs-14);font-weight:500;color:var(--n-700)}
+.rank-bar{height:4px;background:var(--n-200);border-radius:var(--radius-4);overflow:hidden}
+.rank-fill{display:block;height:100%;background:var(--accent);border-radius:var(--radius-4);width:0;transition:width 280ms var(--ease)}
+.rank-pct{font-size:var(--fs-12);font-weight:500;color:var(--n-500);font-variant-numeric:tabular-nums;min-width:3em;text-align:right}
+
+.share-panel{display:grid;gap:var(--space-6)}
+.share-frame{
+  background:var(--n-0);border:1px solid var(--border);border-radius:var(--radius-12);
+  overflow:hidden;box-shadow:var(--shadow-sm);
+}
+.share-frame img{width:100%;height:auto;background:var(--n-100)}
+.share-side{display:flex;flex-direction:column;gap:var(--space-3)}
+.share-kicker{margin:0;font-size:var(--fs-12);font-weight:600;color:var(--accent);letter-spacing:.04em}
+.share-title{margin:0;font-size:var(--fs-24);line-height:1.25;font-weight:600;color:var(--n-900)}
+.share-desc{margin:0;font-size:var(--fs-16);line-height:1.65;color:var(--n-600)}
+.share-hint{margin:0 0 var(--space-3);font-size:var(--fs-12);color:var(--n-500)}
+.res-actions{display:flex;flex-direction:column;gap:var(--space-3)}
+
+[hidden]{display:none!important}
+canvas{display:none}
+
+@media (min-width:768px){
+  .app{padding:calc(var(--space-8) + var(--safe-top)) var(--space-8) calc(var(--space-16) + var(--safe-bottom))}
+  .hook{font-size:var(--fs-56);line-height:1.15}
+  .actions{flex-direction:row;flex-wrap:wrap}
+  .actions .cta{width:auto;min-width:180px}
+  .cover-grid{grid-template-columns:1.05fr .95fr;gap:var(--space-12);align-items:center;padding:var(--space-8) 0}
+  .q{font-size:var(--fs-24)}
+  .qcard{padding:var(--space-8)}
+  .res-hero{grid-template-columns:1.3fr .9fr}
+  .res-side{border-top:0;border-left:1px solid var(--border)}
+  .share-panel{grid-template-columns:360px 1fr;gap:var(--space-8);align-items:center}
+  .res-actions{flex-direction:row;flex-wrap:wrap}
+  .res-actions .cta{width:auto;min-width:180px}
+}
+@media (min-width:1440px){
+  .app{padding-left:var(--space-12);padding-right:var(--space-12)}
+  .cover-grid{gap:var(--space-16)}
+  .res-name{font-size:var(--fs-56)}
+  .share-panel{grid-template-columns:420px 1fr;gap:var(--space-12)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section class="screen on" id="cover" aria-label="封面">
+  <header class="topbar">
+    <span class="topbar-brand">2026 · AI 搭子人格</span>
+    <span class="topbar-meta">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      8 题 · 约 2 分钟
+    </span>
+  </header>
+  <div class="cover-grid">
+    <div class="cover-copy">
+      <div class="cover-eyebrow">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>
+        年终关系测
+      </div>
+      <h1 class="hook serif">这一年，你和 AI<br>到底是<em>什么关系</em>？</h1>
+      <p class="sub">不是测你会不会用提示词，是测你怎么相处：深夜联调、一句话开干，还是把它当成长期搭档。</p>
+      <div class="actions">
+        <button class="cta" id="startBtn" type="button">
+          开始测验
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+        <button class="cta ghost" id="lastBtn" type="button" hidden>看上次结果</button>
+      </div>
+      <div class="chips">
+        <span>6 种搭子人格</span>
+        <span>无需登录</span>
+        <span>1080×1440 分享图</span>
+      </div>
+      <p class="note">纯本地运行，不上传对话，结果可改题重测。</p>
+    </div>
+    <aside class="preview-card" aria-hidden="true">
+      <div class="preview-head">
+        <span class="preview-head-title">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
+          结果卡预览
+        </span>
+        <span class="preview-head-sub">示例</span>
+      </div>
+      <div class="preview-body">
+        <p class="preview-label">你的 AI 搭子人格</p>
+        <p class="preview-name serif">共创主编</p>
+        <p class="preview-tagline">把 AI 当搭档，不是工具</p>
+        <div class="preview-tags">
+          <span>长上下文</span>
+          <span>来回打磨</span>
+          <span>共同署名感</span>
+        </div>
+      </div>
+      <div class="preview-foot">
+        <span>2026 年终</span>
+        <span>可保存分享</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="screen" id="quiz" aria-label="答题">
+  <header class="topbar">
+    <span class="topbar-brand">答题中</span>
+    <button type="button" id="backCover" class="topbar-meta" style="cursor:pointer;min-height:44px;min-width:44px;padding:0 var(--space-3)">返回</button>
+  </header>
+  <div class="quiz-wrap">
+    <div class="progress" aria-hidden="true">
+      <div class="progress-track"><div class="progress-bar" id="pbar"></div></div>
+      <div class="progress-text" id="ptext">1 / 8</div>
+    </div>
+    <div class="qcard" id="qcard">
+      <div class="q-tip" id="qtip">时间</div>
+      <h2 class="q" id="qtitle">题目</h2>
+      <div class="opts" id="opts" role="listbox" aria-label="选项"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="result" aria-label="结果">
+  <header class="topbar">
+    <span class="topbar-brand">你的结果</span>
+    <span class="topbar-meta" id="resMeta">契合度</span>
+  </header>
+  <div class="res-wrap">
+    <article class="res-hero">
+      <div class="res-txt">
+        <p class="res-kicker">你的 AI 搭子人格</p>
+        <h2 class="res-name serif" id="resName">—</h2>
+        <p class="res-tagline" id="resTagline">—</p>
+        <p class="res-blurb" id="resBlurb">—</p>
+        <div class="res-tags" id="resTags"></div>
+        <p class="res-year" id="resYear">—</p>
+      </div>
+      <aside class="res-side">
+        <p class="res-side-title">人格倾向</p>
+        <ul class="rank-list" id="rankList"></ul>
+      </aside>
+    </article>
+
+    <section class="share-panel" aria-label="分享与操作">
+      <div class="share-frame">
+        <img id="shareImg" alt="AI 搭子人格分享图" width="1080" height="1440">
+      </div>
+      <div class="share-side">
+        <p class="share-kicker">专属分享图</p>
+        <h3 class="share-title">1080 × 1440 分享长图</h3>
+        <p class="share-desc">已附上你的人格结果与回跳二维码，保存后发给朋友，对方扫码即可测出自己的搭子人格。</p>
+        <p class="share-hint" id="shareHint">正在生成分享图…</p>
+        <div class="res-actions">
+          <a class="cta" id="dl" download="2026-AI搭子人格.png">
+            保存分享图
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          </a>
+          <button class="cta ghost" id="againBtn" type="button">再测一次</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+</div>
+<canvas id="cv" width="1080" height="1440"></canvas>
+<script src="data.js"></script>
+<script src="vendor/qr-ai-partner.js"></script>
+<script src="app.v2.js"></script>
+</body>
+</html>
