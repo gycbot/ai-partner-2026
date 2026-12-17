@@ -185,6 +185,7 @@ img{display:block;max-width:100%}
 .rank-bar{height:4px;background:var(--n-200);border-radius:var(--radius-4);overflow:hidden}
 .rank-fill{display:block;height:100%;background:var(--accent);border-radius:var(--radius-4);width:0;transition:width 280ms var(--ease)}
 .rank-pct{font-size:var(--fs-12);font-weight:500;color:var(--n-500);font-variant-numeric:tabular-nums;min-width:3em;text-align:right}
+.res-side-note{margin:var(--space-4) 0 0;font-size:var(--fs-12);line-height:1.6;color:var(--n-500)}
 
 .share-panel{display:grid;gap:var(--space-6)}
 .share-frame{
@@ -322,6 +323,7 @@ canvas{display:none}
       <aside class="res-side">
         <p class="res-side-title">人格倾向</p>
         <ul class="rank-list" id="rankList"></ul>
+        <p class="res-side-note" id="rankTieNote" hidden>最高分并列，主结果按顺位取首位。</p>
       </aside>
     </article>
 
@@ -350,6 +352,6 @@ canvas{display:none}
 <canvas id="cv" width="1080" height="1440"></canvas>
 <script src="data.js"></script>
 <script src="vendor/qr-ai-partner.js"></script>
-<script src="app.v2.js"></script>
+<script src="app.v3.js"></script>
 </body>
 </html>
